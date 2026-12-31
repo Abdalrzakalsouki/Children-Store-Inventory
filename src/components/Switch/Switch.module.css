@@ -1,0 +1,50 @@
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  padding: 0 var(--space-0-5);
+  border-radius: var(--radius-full);
+  background: var(--color-border-control);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-enter);
+}
+
+.switch::before {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-card);
+  content: '';
+  transition: transform var(--duration-fast) var(--ease-enter);
+}
+
+.switch:checked {
+  background: var(--color-bg-accent);
+}
+
+.switch:checked::before {
+  transform: translateX(16px);
+}
+
+/* High-contrast mode removes the track and knob, so fall back to the browser checkbox. */
+@media (forced-colors: active) {
+  .switch {
+    appearance: auto;
+  }
+
+  .switch::before {
+    content: none;
+  }
+}
