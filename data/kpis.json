@@ -1,0 +1,6 @@
+[
+  { "label": "Products",             "value": 128, "caption": "Across 4 categories",       "tone": "accent"  },
+  { "label": "Low stock",            "value": 7,   "caption": "At or below reorder point", "tone": "warning" },
+  { "label": "Out of stock",         "value": 3,   "caption": "Not available to sell",     "tone": "danger"  },
+  { "label": "Units sold this week", "value": 412, "caption": "+8% vs last week",          "tone": "accent"  }
+]

@@ -1,0 +1,12 @@
+{
+  "weeks": [
+    { "week": 43, "units": 274 },
+    { "week": 44, "units": 322 },
+    { "week": 45, "units": 348 },
+    { "week": 46, "units": 336 },
+    { "week": 47, "units": 381 },
+    { "week": 48, "units": 412 }
+  ],
+  "average": 346,
+  "currentWeekTooltip": { "title": "Week 48 · 23–29 Nov", "value": "412 units sold · +8%" }
+}
