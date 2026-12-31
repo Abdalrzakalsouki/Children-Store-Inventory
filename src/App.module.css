@@ -1,0 +1,70 @@
+/* Below 1280px: the mobile layout, capped at 720px where Figma has no design. */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.title {
+  font: var(--text-heading-page);
+}
+
+.subtitle {
+  margin-top: var(--space-0-5);
+  color: var(--color-text-tertiary);
+  font: var(--text-small-regular);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.charts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .kpis {
+    grid-template-columns: repeat(4, 1fr);
+    align-items: stretch;
+  }
+}
+
+@media (min-width: 1280px) {
+  .page {
+    display: flex;
+    gap: var(--space-3);
+    height: 100dvh;
+    padding: var(--space-3);
+  }
+
+  .main {
+    flex: 1;
+    max-width: none;
+    margin: 0;
+    overflow-y: auto;
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .main > * {
+    flex: none;
+  }
+
+  .kpis {
+    gap: var(--space-4);
+  }
+
+  .charts {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    height: 466px;
+  }
+}
