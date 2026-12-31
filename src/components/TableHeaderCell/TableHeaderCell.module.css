@@ -1,0 +1,22 @@
+.cell {
+  height: 40px;
+  padding: 0 0 0 var(--space-4);
+  color: var(--color-text-tertiary);
+  font: var(--text-caption-medium);
+  text-align: left;
+}
+
+.right {
+  text-align: right;
+}
+
+.cell[aria-sort] {
+  color: var(--color-text-primary);
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  vertical-align: middle;
+}
