@@ -8,12 +8,15 @@
   color: var(--color-icon-secondary);
   font: var(--text-body-medium);
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-enter);
+  transition-duration: var(--duration-fast);
+  transition-property: background-color, color;
+  transition-timing-function: var(--ease-enter);
 }
 
 .label {
   flex: 1;
   color: var(--color-text-secondary);
+  transition: color var(--duration-fast) var(--ease-enter);
 }
 
 .item:hover {

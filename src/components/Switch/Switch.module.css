@@ -37,3 +37,14 @@
 .switch:checked::before {
   transform: translateX(16px);
 }
+
+/* High-contrast mode removes the track and knob, so fall back to the browser checkbox. */
+@media (forced-colors: active) {
+  .switch {
+    appearance: auto;
+  }
+
+  .switch::before {
+    content: none;
+  }
+}

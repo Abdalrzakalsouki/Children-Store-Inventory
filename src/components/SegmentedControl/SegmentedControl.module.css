@@ -19,7 +19,9 @@
   font: var(--text-small-medium);
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--duration-base) var(--ease-enter);
+  transition-duration: var(--duration-base);
+  transition-property: background-color, box-shadow, color;
+  transition-timing-function: var(--ease-enter);
 }
 
 /* Not drawn in Figma. */
@@ -35,4 +37,11 @@
 
 .segment:has(:focus-visible) {
   outline: 2px solid var(--color-border-focus);
+}
+
+/* High-contrast mode removes backgrounds and shadows, so mark the selection with a border. */
+@media (forced-colors: active) {
+  .segment:has(:checked) {
+    border: 2px solid Highlight;
+  }
 }
