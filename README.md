@@ -15,7 +15,7 @@ pnpm exec playwright install chromium # once, before the first test run
 pnpm test
 ```
 
-With `pnpm dev` running, `/gallery.html` shows every component in every state.
+With `pnpm dev` running, `/gallery.html` shows the small reusable components in all their states.
 
 ## Choices
 
@@ -30,7 +30,7 @@ With `pnpm dev` running, `/gallery.html` shows every component in every state.
 - **481–1279px** is not designed. It uses the mobile layout in a column of at most 720px, and the restock panel stays 440px wide.
 - **The 3D model is repaired.** In the supplied `toy-biplane.glb`, 12 of the 16 parts are inside-out and the colours are stored in the wrong colour space. `node scripts/fix-model.mjs` writes the corrected `toy-biplane-fixed.glb`. Its yellow is slightly warmer than in Figma's preview pictures.
 - **The chart tooltip** shows on hover, focus or tap. Figma draws it open to show that state.
-- **The filter** only moves its selection, because working filters are out of scope.
+- **The filter, the mobile menu button and the sidebar links** are visual only, because they are out of scope.
 - **Quantity errors** are not designed. An order needs a whole number of 1 or more.
 - **The mobile summary labels** are all centred on their icons. In Figma, three of the four sit about 4px higher.
 
