@@ -1,6 +1,7 @@
 import styles from './App.module.css'
 import { KpiCard } from './components/KpiCard/KpiCard.tsx'
 import { kpis, store } from './data.ts'
+import { BestSellerCard } from './features/BestSellerCard/BestSellerCard.tsx'
 import { AppBar } from './features/AppBar/AppBar.tsx'
 import { SalesChart } from './features/SalesChart/SalesChart.tsx'
 import { Sidebar } from './features/Sidebar/Sidebar.tsx'
@@ -25,6 +26,7 @@ export default function App() {
         </section>
         <div className={styles.charts}>
           <SalesChart />
+          <BestSellerCard />
         </div>
       </main>
     </div>

@@ -33,7 +33,7 @@ test.describe('desktop', () => {
 
     await chart.getByRole('application').focus()
     await page.keyboard.press('ArrowRight')
-    await expect(page.getByRole('status')).toContainText('Week 44 · 26 Oct–1 Nov')
+    await expect(chart.getByRole('status')).toContainText('Week 44 · 26 Oct–1 Nov')
     await chart.getByRole('application').blur()
     await expect(tooltip).toBeHidden()
   })

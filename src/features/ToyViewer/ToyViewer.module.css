@@ -1,0 +1,86 @@
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 278px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-accent-subtle);
+}
+
+/* Slightly shorter than the stage, so the toy sits above the centre as in Figma. */
+.viewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 12px);
+  background: transparent;
+  --poster-color: transparent;
+}
+
+/* Shown while the 3D model loads, and if it cannot load. */
+.poster {
+  position: absolute;
+  top: calc(50% - 124px);
+  left: calc(50% - 120px);
+  width: 240px;
+  height: 240px;
+}
+
+.ring {
+  position: absolute;
+  top: calc(50% + 43px);
+  left: calc(50% - 119px);
+  fill: none;
+  stroke: var(--color-chart-line);
+  stroke-width: 1.5;
+  transition: opacity var(--duration-base) var(--ease-enter);
+}
+
+.ring ellipse {
+  stroke-dasharray: 5 5;
+  opacity: 0.5;
+}
+
+.ring path {
+  opacity: 0.8;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.zoom {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rotate {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  left: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.rotate button {
+  pointer-events: auto;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: 28px;
+  padding: 0 10px 0 var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  font: var(--text-caption-medium);
+}
