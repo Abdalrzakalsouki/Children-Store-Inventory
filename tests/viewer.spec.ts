@@ -61,3 +61,23 @@ test('zoom goes from 1x to 2x with buttons and scroll', async ({ page }) => {
   for (let i = 0; i < 30; i++) await page.mouse.wheel(0, -200)
   await expect.poll(() => zoom(viewer)).toBeCloseTo(2, 1)
 })
+
+test('dragging from the very centre of the toy turns it', async ({ page }) => {
+  const viewer = page.locator('model-viewer')
+  const start = await angle(viewer)
+  const box = (await viewer.boundingBox())!
+  const [x, y] = [box.x + box.width / 2 + 1, box.y + box.height / 2 + 1]
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 100, y, { steps: 10 })
+  await page.mouse.up()
+  await expect.poll(async () => Math.abs((await angle(viewer)) - start)).toBeGreaterThan(45)
+})
+
+test('the picture stays and the controls go when the model cannot load', async ({ page }) => {
+  await page.route(/\.glb$/, (route) => route.abort())
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Zoom in' })).toBeHidden()
+  await expect(page.getByText('Drag to rotate')).toBeHidden()
+  await expect(page.locator('model-viewer img')).toBeVisible()
+})

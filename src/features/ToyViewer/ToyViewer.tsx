@@ -32,10 +32,12 @@ export function ToyViewer({ name }: { name: string }) {
   const ref = useRef<ModelViewerElement>(null)
   const angle = useRef(START_ANGLE)
   const [zoom, setZoom] = useState<'fit' | 'between' | 'max'>('fit')
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     // about 1 MB, so it loads after the page
-    void import('@google/model-viewer')
+    const onError = () => setFailed(true)
+    import('@google/model-viewer').catch(onError)
 
     const viewer = ref.current
     const onCameraChange = (event: Event) => {
@@ -53,7 +55,11 @@ export function ToyViewer({ name }: { name: string }) {
       }
     }
     viewer?.addEventListener('camera-change', onCameraChange)
-    return () => viewer?.removeEventListener('camera-change', onCameraChange)
+    viewer?.addEventListener('error', onError)
+    return () => {
+      viewer?.removeEventListener('camera-change', onCameraChange)
+      viewer?.removeEventListener('error', onError)
+    }
   }, [])
 
   const rotate = (degrees: number) => {
@@ -66,8 +72,9 @@ export function ToyViewer({ name }: { name: string }) {
     if (ref.current) ref.current.fieldOfView = `${fieldOfView}deg`
   }
 
+  // Without the model, only its picture is left, so there is nothing to control.
   return (
-    <div className={styles.stage}>
+    <div className={cx(styles.stage, failed && styles.failed)}>
       <svg
         aria-hidden="true"
         className={cx(styles.ring, zoom !== 'fit' && styles.hidden)}
@@ -99,6 +106,8 @@ export function ToyViewer({ name }: { name: string }) {
         shadow-softness="1"
       >
         <img slot="poster" src={posterUrl} alt="" className={styles.poster} />
+        {/* Replaces a default element in the centre that swallows drags. */}
+        <div slot="pan-target" />
       </model-viewer>
       <div className={styles.zoom}>
         <IconButton icon="zoom-in" label="Zoom in" aria-disabled={zoom === 'max'} onClick={() => zoomTo(zoomedFrom(FIT))} />
