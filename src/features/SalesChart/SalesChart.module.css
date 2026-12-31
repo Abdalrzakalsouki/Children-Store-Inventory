@@ -1,0 +1,67 @@
+.card {
+  position: relative;
+}
+
+.legend {
+  display: flex;
+  gap: var(--space-4);
+  align-self: center;
+  color: var(--color-text-secondary);
+  font: var(--text-small-medium);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.legend li::before {
+  width: 16px;
+  border-top: 2.5px solid var(--color-chart-line);
+  border-radius: 2px;
+  content: '';
+}
+
+.legend .averageKey::before {
+  height: 1.5px;
+  border: 0;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--color-chart-average) 0 3px, transparent 3px 5px);
+}
+
+.tick {
+  fill: var(--color-text-tertiary);
+  font: var(--text-caption-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.currentTick {
+  fill: var(--color-text-primary);
+  font: var(--text-caption-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot {
+  fill: var(--color-bg-surface);
+  stroke: var(--color-chart-line);
+  stroke-width: 2px;
+}
+
+.currentDot {
+  fill: var(--color-chart-line);
+  stroke: var(--color-bg-surface);
+  stroke-width: 2.5px;
+}
+
+/* 15px from the point's centre to the tooltip, as measured in Figma. */
+.tooltip,
+.tooltipLast {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 15px));
+}
+
+/* The last week is close to the card edge, so its tooltip extends to the left. */
+.tooltipLast {
+  transform: translate(calc(-100% + 14.5px), calc(-100% - 15px));
+}

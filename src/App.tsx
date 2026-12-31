@@ -2,6 +2,7 @@ import styles from './App.module.css'
 import { KpiCard } from './components/KpiCard/KpiCard.tsx'
 import { kpis, store } from './data.ts'
 import { AppBar } from './features/AppBar/AppBar.tsx'
+import { SalesChart } from './features/SalesChart/SalesChart.tsx'
 import { Sidebar } from './features/Sidebar/Sidebar.tsx'
 import { useIsDesktop } from './lib/useMediaQuery.ts'
 
@@ -22,6 +23,9 @@ export default function App() {
             <KpiCard key={id} label={isDesktop ? label : (shortLabel ?? label)} {...kpi} />
           ))}
         </section>
+        <div className={styles.charts}>
+          <SalesChart />
+        </div>
       </main>
     </div>
   )
