@@ -8,8 +8,8 @@ type IconProps = { name: IconName; size?: number; strokeWidth?: number }
 
 /** Decorative icon. The control around it carries the accessible name. */
 export function Icon({ name, size = 20, strokeWidth = 1.75 }: IconProps) {
-  // The SVGs use a 24px grid, but Figma keeps the stroke the same at every size.
-  const style = { '--size': `${size}px`, '--stroke': (strokeWidth * 24) / size } as CSSProperties
+  // Icons are drawn at 24px, so resizing them also resizes their lines. This keeps the lines equally thick, as in Figma.
+  const style = { width: size, height: size, '--stroke': (strokeWidth * 24) / size } as CSSProperties
   return (
     <span
       aria-hidden="true"
