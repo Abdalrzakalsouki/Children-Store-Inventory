@@ -13,3 +13,7 @@
 4. Verification step: Make sure everything looks correct.
 
 5. Brainstorm, determine the stack and tools
+
+6. Add reference
+
+7. Determine and build the component
