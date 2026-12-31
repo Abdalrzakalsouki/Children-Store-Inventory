@@ -1,7 +1,7 @@
 .row {
-  position: relative;
   background: var(--color-bg-surface);
   transition: background-color var(--duration-fast) var(--ease-enter);
+  cursor: pointer;
 }
 
 .row:hover {
@@ -40,21 +40,15 @@
   background: none;
   font: var(--text-body-medium);
   text-align: left;
-  cursor: pointer;
-}
-
-/* Stretches the click area over the whole row. */
-.name::after {
-  position: absolute;
-  inset: 0;
-  content: '';
+  cursor: inherit;
 }
 
 .name:focus-visible {
   outline: 0;
 }
 
-.name:focus-visible::after {
+/* The ring goes around everything that can be clicked. */
+.row:has(.name:focus-visible) {
   outline: 2px solid var(--color-border-focus);
   outline-offset: -2px;
 }
@@ -99,4 +93,11 @@
 
 .open span {
   vertical-align: middle;
+}
+
+/* High-contrast mode removes the background and the accent bar, so draw the bar as a border. */
+@media (forced-colors: active) {
+  .selected td:first-child {
+    border-left: 3px solid Highlight;
+  }
 }

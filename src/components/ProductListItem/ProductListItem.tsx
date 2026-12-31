@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import type { Product } from '../../data.ts'
 import { formatPrice } from '../../lib/format.ts'
 import { getStockStatus } from '../../lib/stock.ts'
@@ -13,18 +14,23 @@ type ProductListItemProps = {
   onSelect: (product: Product) => void
 }
 
+/** The whole item reacts to a tap. The name is a real button, for keyboards and screen readers. */
 export function ProductListItem({ product, selected = false, onSelect }: ProductListItemProps) {
   const status = getStockStatus(product.stock)
+  const button = useRef<HTMLButtonElement>(null)
+
+  // The name button's own clicks and key presses bubble up to here too.
+  // Focusing it gives the panel somewhere to return focus to when it closes.
+  const select = () => {
+    button.current?.focus()
+    onSelect(product)
+  }
+
   return (
-    <li className={cx(styles.item, selected && styles.selected)}>
+    <li className={cx(styles.item, selected && styles.selected)} onClick={select}>
       <ProductThumbnail product={product} />
       <div className={styles.text}>
-        <button
-          type="button"
-          className={styles.name}
-          aria-haspopup="dialog"
-          onClick={() => onSelect(product)}
-        >
+        <button ref={button} type="button" className={styles.name} aria-haspopup="dialog">
           {product.name}
         </button>
         <p className={styles.meta}>

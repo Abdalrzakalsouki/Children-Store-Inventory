@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ProductListItem } from '../../components/ProductListItem/ProductListItem.tsx'
 import { ProductRow } from '../../components/ProductRow/ProductRow.tsx'
 import { TableHeaderCell } from '../../components/TableHeaderCell/TableHeaderCell.tsx'
@@ -5,9 +6,8 @@ import { products } from '../../data.ts'
 import { Group } from '../Group.tsx'
 import styles from '../Gallery.module.css'
 
-const ignore = () => {}
-
 export default function Products() {
+  const [selected, setSelected] = useState(products[1])
   return (
     <>
       <Group title="Product row">
@@ -27,7 +27,7 @@ export default function Products() {
           </thead>
           <tbody>
             {products.map((product) => (
-              <ProductRow key={product.sku} product={product} selected={product.stock === 4} onSelect={ignore} />
+              <ProductRow key={product.sku} product={product} selected={product === selected} onSelect={setSelected} />
             ))}
           </tbody>
         </table>
@@ -38,8 +38,8 @@ export default function Products() {
             <ProductListItem
               key={product.sku}
               product={product}
-              selected={product.stock === 4}
-              onSelect={ignore}
+              selected={product === selected}
+              onSelect={setSelected}
             />
           ))}
         </ul>

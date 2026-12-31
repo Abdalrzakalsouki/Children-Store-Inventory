@@ -1,5 +1,4 @@
 .item {
-  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -7,6 +6,7 @@
   border-bottom: 1px solid var(--color-border-default);
   background: var(--color-bg-surface);
   color: var(--color-icon-secondary);
+  cursor: pointer;
 }
 
 .item.selected {
@@ -28,23 +28,17 @@
   color: var(--color-text-primary);
   font: var(--text-body-medium);
   text-align: left;
-  cursor: pointer;
+  cursor: inherit;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-
-/* Stretches the tap area over the whole item. */
-.name::after {
-  position: absolute;
-  inset: 0;
-  content: '';
 }
 
 .name:focus-visible {
   outline: 0;
 }
 
-.name:focus-visible::after {
+/* The ring goes around everything that can be clicked. */
+.item:has(.name:focus-visible) {
   outline: 2px solid var(--color-border-focus);
   outline-offset: -2px;
 }
@@ -69,4 +63,11 @@
 
 .low {
   color: var(--color-text-warning);
+}
+
+/* High-contrast mode removes the background and the accent bar, so draw the bar as a border. */
+@media (forced-colors: active) {
+  .item.selected {
+    border-left: 3px solid Highlight;
+  }
 }

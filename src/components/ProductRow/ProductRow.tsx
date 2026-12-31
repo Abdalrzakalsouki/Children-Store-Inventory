@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import type { Product } from '../../data.ts'
 import { formatPrice } from '../../lib/format.ts'
 import { getStockStatus } from '../../lib/stock.ts'
@@ -9,21 +10,25 @@ import styles from './ProductRow.module.css'
 
 type ProductRowProps = { product: Product; selected?: boolean; onSelect: (product: Product) => void }
 
-/** The name is a real button whose click area covers the row, so mouse and keyboard both work. */
+/** The whole row reacts to a click. The name is a real button, for keyboards and screen readers. */
 export function ProductRow({ product, selected = false, onSelect }: ProductRowProps) {
   const status = getStockStatus(product.stock)
+  const button = useRef<HTMLButtonElement>(null)
+
+  // The name button's own clicks and key presses bubble up to here too.
+  // Focusing it gives the panel somewhere to return focus to when it closes.
+  const select = () => {
+    button.current?.focus()
+    onSelect(product)
+  }
+
   return (
-    <tr className={cx(styles.row, selected && styles.selected)}>
+    <tr className={cx(styles.row, selected && styles.selected)} onClick={select}>
       <td>
         <div className={styles.product}>
           <ProductThumbnail product={product} />
           <div>
-            <button
-              type="button"
-              className={styles.name}
-              aria-haspopup="dialog"
-              onClick={() => onSelect(product)}
-            >
+            <button ref={button} type="button" className={styles.name} aria-haspopup="dialog">
               {product.name}
             </button>
             <div className={styles.sku}>SKU {product.sku}</div>

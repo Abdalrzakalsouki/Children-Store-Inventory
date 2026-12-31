@@ -30,3 +30,20 @@ test('Product list item: selected, and no stock text when out of stock', async (
   await expect(item('Rainbow stacking rings').getByText('4 in stock')).toHaveCSS('color', color.textWarning)
   await expect(item('Bedtime stories')).not.toContainText('0 in stock')
 })
+
+for (const role of ['row', 'listitem'] as const) {
+  test(`Product ${role}: every part of it can be clicked, and the keyboard works`, async ({ page }) => {
+    const item = (name: string) => page.getByRole(role).filter({ hasText: name })
+    const button = (name: string) => item(name).getByRole('button', { name })
+
+    // The faded bars of the stock meter are the easiest part to miss.
+    await item('Bedtime stories').locator('[aria-hidden] > span').last().click()
+    await expect(item('Bedtime stories')).toHaveCSS('background-color', color.selected)
+    await expect(button('Bedtime stories')).toBeFocused()
+
+    await button('Sky Hopper biplane').focus()
+    await page.keyboard.press('Enter')
+    await expect(item('Sky Hopper biplane')).toHaveCSS('background-color', color.selected)
+    await expect(item('Sky Hopper biplane')).toHaveCSS('outline', `2px solid ${color.focus}`)
+  })
+}
