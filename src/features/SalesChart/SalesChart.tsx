@@ -72,7 +72,7 @@ export function SalesChart() {
       action={
         isDesktop && (
           <ul className={styles.legend}>
-            <li className={styles.unitsKey}>Units sold</li>
+            <li>Units sold</li>
             <li className={styles.averageKey}>6-week average</li>
           </ul>
         )
@@ -109,7 +109,12 @@ export function SalesChart() {
           cursor={false}
           isAnimationActive={false}
           position={{ x: 0, y: 0 }}
-          content={(props) => <WeekTooltip {...props} height={height} />}
+          content={(props) => (
+            // Always present, so screen readers announce each week as it changes.
+            <div role="status">
+              <WeekTooltip {...props} height={height} />
+            </div>
+          )}
         />
         <Area
           type="bumpX"
@@ -120,7 +125,9 @@ export function SalesChart() {
           fillOpacity={1}
           dot={WeekDot}
           activeDot={WeekDot}
+          // Same as --duration-slow and --ease-enter; Recharts cannot read CSS variables here.
           animationDuration={280}
+          animationEasing="cubic-bezier(0.2,0,0,1)"
         />
         <ReferenceLine
           y={average}
