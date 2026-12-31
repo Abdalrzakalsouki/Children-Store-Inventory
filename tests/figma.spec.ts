@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test'
 
 // The expected pictures in tests/figma/ are copies of the Figma exports in design-references/.
+// This catches blocks that move or change size. Missing text is too small a difference, so content.spec.ts checks that.
 const frames = [
   { file: '01-desktop.png', width: 1440, height: 1024, prepare: (page: Page) => page.getByRole('region', { name: 'Units sold per week' }).locator('circle').last().hover({ force: true }) },
   { file: '02-panel.png', width: 1440, height: 1024, prepare: (page: Page) => page.getByRole('button', { name: 'Rainbow stacking rings' }).click() },
@@ -8,7 +9,7 @@ const frames = [
 ]
 
 for (const { file, width, height, prepare } of frames) {
-  test(`${file} matches Figma`, async ({ page }) => {
+  test(`${file}: the layout matches Figma`, async ({ page }) => {
     await page.setViewportSize({ width, height })
     // The 3D model never arrives, so the viewer keeps showing the same toy picture as Figma.
     await page.route(/\.glb$/, () => {})
