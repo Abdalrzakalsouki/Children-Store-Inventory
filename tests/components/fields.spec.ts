@@ -30,3 +30,22 @@ test('Input field: default, focus, error and disabled', async ({ page }) => {
   await expect(control('Disabled')).toHaveCSS('background-color', color.muted)
   await expect(group.getByLabel('Disabled')).toHaveCSS('color', color.textDisabled)
 })
+
+test('Input field: focus stays visible next to an error', async ({ page }) => {
+  const input = page.getByRole('region', { name: 'Input field' }).getByLabel('Error')
+  await input.focus()
+  await expect(input.locator('..')).toHaveCSS('border-color', color.danger)
+  await expect(input.locator('..')).toHaveCSS('outline', `2px solid ${color.focus}`)
+})
+
+test('Select and input field show focus in high-contrast mode', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  const input = page.getByRole('region', { name: 'Input field' }).getByLabel('Default')
+  const select = page.getByRole('combobox', { name: 'Supplier' })
+  for (const [field, ring] of [[input, input.locator('..')], [select, select]] as const) {
+    const before = await ring.screenshot()
+    await field.focus()
+    await expect(ring).toHaveCSS('outline-style', 'solid')
+    expect(await ring.screenshot({ caret: 'hide' })).not.toEqual(before)
+  }
+})
