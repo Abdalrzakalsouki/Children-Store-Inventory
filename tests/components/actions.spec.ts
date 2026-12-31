@@ -42,3 +42,10 @@ test('Icon button: named, hover, and focusable at its limit', async ({ page }) =
   await limited.focus()
   await expect(limited).toBeFocused()
 })
+
+test('Loading spinner stops when the user prefers reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  const running = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)
+  await expect.poll(running).toBe(0)
+})
