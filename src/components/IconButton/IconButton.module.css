@@ -1,0 +1,42 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-control);
+  height: var(--size-control);
+  padding: 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-icon-primary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-enter);
+}
+
+.button:hover {
+  background: var(--color-bg-hover);
+}
+
+.button:focus-visible {
+  border-color: transparent;
+}
+
+/* aria-disabled keeps keyboard focus on the button when it reaches its limit. */
+.button[aria-disabled='true'] {
+  background: var(--color-bg-surface);
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--color-bg-surface);
+  border-radius: var(--radius-full);
+  background: var(--color-status-danger);
+}
