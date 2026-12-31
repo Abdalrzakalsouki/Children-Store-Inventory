@@ -1,0 +1,38 @@
+.thumbnail {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  font: var(--text-small-medium);
+}
+
+.md {
+  width: 32px;
+  height: 32px;
+}
+
+.lg {
+  width: 44px;
+  height: 44px;
+}
+
+.blue {
+  background: var(--color-bg-accent-subtle);
+  color: var(--color-text-accent);
+}
+
+.teal {
+  background: var(--color-bg-info-subtle);
+  color: var(--color-text-info);
+}
+
+.amber {
+  background: var(--color-bg-warning-subtle);
+  color: var(--color-text-warning);
+}
+
+.green {
+  background: var(--color-bg-success-subtle);
+  color: var(--color-text-success);
+}

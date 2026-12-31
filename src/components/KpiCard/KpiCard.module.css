@@ -1,0 +1,67 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-card);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tile {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-accent-subtle);
+}
+
+.neutral {
+  color: var(--color-icon-primary);
+}
+
+.accent {
+  color: var(--color-icon-accent);
+}
+
+.warning {
+  background: var(--color-bg-warning-subtle);
+  color: var(--color-icon-warning);
+}
+
+.danger {
+  background: var(--color-bg-danger-subtle);
+  color: var(--color-icon-danger);
+}
+
+.label {
+  color: var(--color-text-secondary);
+  font: var(--text-small-medium);
+}
+
+.value {
+  font: var(--text-metric-large);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.caption {
+  color: var(--color-text-tertiary);
+  font: var(--text-small-regular);
+}
+
+@media (min-width: 1280px) {
+  .card {
+    padding: var(--space-4) var(--space-5);
+  }
+}
