@@ -7,6 +7,7 @@ import styles from './Badge.module.css'
 type StockTone = 'success' | 'warning' | 'danger'
 type BadgeTone = StockTone | 'info' | 'neutral'
 
+const meterBars = [1, 2, 3]
 const filledBars: Record<StockTone, number> = { success: 3, warning: 1, danger: 0 }
 
 type BadgeProps = { tone: BadgeTone; icon?: IconName; children: ReactNode }
@@ -19,8 +20,8 @@ export function Badge({ tone, icon, children }: BadgeProps) {
         icon && <Icon name={icon} size={14} strokeWidth={2} />
       ) : (
         <span className={styles.meter} aria-hidden="true">
-          {[0, 1, 2].map((bar) => (
-            <span key={bar} className={bar < filledBars[tone] ? undefined : styles.empty} />
+          {meterBars.map((bar) => (
+            <span key={bar} className={bar <= filledBars[tone] ? undefined : styles.empty} />
           ))}
         </span>
       )}
