@@ -21,6 +21,7 @@ export function SidePanel({
   children,
 }: SidePanelProps) {
   const ref = useRef<HTMLDialogElement>(null)
+  const pressedScrim = useRef(false)
 
   useEffect(() => {
     const dialog = ref.current
@@ -39,9 +40,13 @@ export function SidePanel({
       aria-labelledby={labelledBy}
       aria-describedby={describedBy}
       onClose={onClose}
+      // The content fills the dialog, so events on the dialog itself come from the scrim.
+      // The press must start there too, or selecting text and letting go outside would close the panel.
+      onPointerDown={(event) => {
+        pressedScrim.current = event.target === event.currentTarget
+      }}
       onClick={(event) => {
-        // The content fills the dialog, so a click on the dialog itself is on the scrim.
-        if (event.target === event.currentTarget) onClose()
+        if (pressedScrim.current && event.target === event.currentTarget) onClose()
       }}
     >
       <div className={styles.content}>{children}</div>

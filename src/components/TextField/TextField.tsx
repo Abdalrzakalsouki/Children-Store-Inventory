@@ -28,7 +28,13 @@ export function TextField({ label, suffix, helper, error, ...props }: TextFieldP
         {suffix && <span className={styles.suffix}>{suffix}</span>}
       </div>
       {message && (
-        <p id={`${id}-message`} className={error ? styles.error : styles.helper}>
+        // The key makes the error a new element, so screen readers announce it.
+        <p
+          key={error ? 'error' : 'helper'}
+          id={`${id}-message`}
+          role={error ? 'alert' : undefined}
+          className={error ? styles.error : styles.helper}
+        >
           {message}
         </p>
       )}

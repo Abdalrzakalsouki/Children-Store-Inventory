@@ -10,7 +10,7 @@ for (const width of [320, 393, 480, 768, 1279, 1280, 1440]) {
     )
     expect(overflow).toEqual([0, 0])
     const isDesktop = width >= 1280
-    await expect(page.getByRole('table', { name: '' }).filter({ hasText: 'Category' })).toBeVisible({ visible: isDesktop })
+    await expect(page.getByRole('table', { name: 'Products' })).toBeVisible({ visible: isDesktop })
     await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible({ visible: isDesktop })
     await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible({ visible: !isDesktop })
   })

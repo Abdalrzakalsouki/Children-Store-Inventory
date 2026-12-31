@@ -37,6 +37,22 @@ test.describe('desktop', () => {
     })
   }
 
+  test('selecting text and letting go on the scrim keeps the panel open', async ({ page }) => {
+    // Opened from the price cell, to check that focus still returns to the name.
+    await page.getByRole('row', { name: 'Rainbow stacking rings' }).getByText('€18.95').click()
+    const panel = page.getByRole('dialog', { name: 'Rainbow stacking rings' })
+    const box = (await panel.getByLabel('Quantity to order').boundingBox())!
+    await page.mouse.move(box.x + 20, box.y + 10)
+    await page.mouse.down()
+    await page.mouse.move(300, 500, { steps: 5 })
+    await page.mouse.up()
+    await expect(panel).toHaveAttribute('open')
+
+    await page.mouse.click(300, 500)
+    await expect(panel).toBeHidden()
+    await expect(page.getByRole('button', { name: 'Rainbow stacking rings' })).toBeFocused()
+  })
+
   test('an invalid quantity shows an error, and reopening starts fresh', async ({ page }) => {
     const panel = await open(page, 'Rainbow stacking rings')
     const quantity = panel.getByLabel('Quantity to order')
@@ -44,6 +60,7 @@ test.describe('desktop', () => {
       await quantity.fill(invalid)
       await panel.getByRole('button', { name: 'Place reorder' }).click()
       await expect(quantity).toHaveAccessibleDescription('Enter a whole number of 1 or more.')
+      await expect(panel.getByRole('alert')).toBeVisible()
       await expect(panel).toBeVisible()
     }
     await page.keyboard.press('Escape')

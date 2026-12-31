@@ -31,7 +31,7 @@ export function ProductsCard({ selectedSku, onSelect }: ProductsCardProps) {
       }
     >
       {isDesktop ? (
-        <table className={styles.table}>
+        <table aria-label="Products" className={styles.table}>
           <colgroup>
             <col />
             <col style={{ width: 156 }} />
