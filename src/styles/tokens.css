@@ -1,0 +1,109 @@
+:root {
+  /* background */
+  --color-bg-page: #f6f6fa;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #fbfbfd;
+  --color-bg-muted: #eeeef4;
+  --color-bg-hover: #f6f6fa;
+  --color-bg-selected: #eff6ff;
+  --color-bg-accent: #2563eb;
+  --color-bg-accent-hover: #1d4ed8;
+  --color-bg-accent-subtle: #eff6ff;
+  --color-bg-info-subtle: #ccfbf1;
+  --color-bg-success-subtle: #ecfdf3;
+  --color-bg-warning-subtle: #fff7e6;
+  --color-bg-danger-subtle: #fef2f2;
+  --color-bg-inverse: #16161f;
+  --color-bg-scrim: rgb(22 22 31 / 0.32);
+  --color-bg-highlight: #ffd54a;          /* logo tile */
+
+  /* text */
+  --color-text-primary: #16161f;
+  --color-text-secondary: #4c4c62;
+  --color-text-tertiary: #686880;
+  --color-text-disabled: #8f8fa3;
+  --color-text-on-accent: #ffffff;
+  --color-text-inverse: #ffffff;
+  --color-text-accent: #1d4ed8;
+  --color-text-info: #0f766e;
+  --color-text-success: #15803d;
+  --color-text-warning: #b45309;
+  --color-text-danger: #b91c1c;
+
+  /* icon */
+  --color-icon-primary: #36364a;
+  --color-icon-secondary: #686880;
+  --color-icon-accent: #2563eb;
+  --color-icon-on-accent: #ffffff;
+  --color-icon-on-highlight: #16161f;
+  --color-icon-warning: #b45309;
+  --color-icon-danger: #b91c1c;
+
+  /* border */
+  --color-border-default: #e2e2eb;
+  --color-border-strong: #cbcbd8;
+  --color-border-control: #8f8fa3;
+  --color-border-focus: #3b82f6;
+  --color-border-accent: #2563eb;
+  --color-border-danger: #dc2626;
+
+  /* chart */
+  --color-chart-line: #2563eb;
+  --color-chart-area: #eff6ff;
+  --color-chart-average: #686880;
+  --color-chart-grid: #eeeef4;
+  --color-chart-axis: #e2e2eb;
+
+  /* status, effect */
+  --color-status-success: #16a34a;
+  --color-status-warning: #f59e0b;
+  --color-status-danger: #dc2626;
+  --color-effect-shadow: rgb(22 22 31 / 0.08);
+
+  /* spacing, sizes, radius */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --size-control: 36px;
+  --size-row: 52px;
+  --size-sidebar: 232px;
+  --size-panel: 440px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* elevation */
+  --elevation-card: 0 1px 2px 0 var(--color-effect-shadow), 0 1px 3px 0 var(--color-effect-shadow);
+  --elevation-popover: 0 8px 24px -6px var(--color-effect-shadow), 0 2px 6px -2px var(--color-effect-shadow);
+  --elevation-panel: 0 16px 48px -12px var(--color-effect-shadow), 0 4px 12px -4px var(--color-effect-shadow);
+
+  /* motion: "enter" and "exit" are the file's "easing in" and "easing out" */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 280ms;
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* text styles, used as `font: var(--text-…)` */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Lato', sans-serif;
+  --text-heading-page: 600 24px/32px var(--font-heading);
+  --text-heading-panel: 600 18px/26px var(--font-heading);
+  --text-heading-card: 600 16px/24px var(--font-heading);
+  --text-metric-large: 700 28px/36px var(--font-body);
+  --text-body-regular: 400 14px/20px var(--font-body);
+  --text-body-medium: 700 14px/20px var(--font-body);
+  --text-small-regular: 400 13px/18px var(--font-body);
+  --text-small-medium: 700 13px/18px var(--font-body);
+  --text-caption-regular: 400 12px/16px var(--font-body);
+  --text-caption-medium: 700 12px/16px var(--font-body);
+  --text-overline: 700 11px/16px var(--font-body);
+}

@@ -1,0 +1,30 @@
+.gallery {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-8);
+}
+
+.title {
+  margin-bottom: var(--space-3);
+  font: var(--text-heading-card);
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.nav {
+  width: 208px;
+}
+
+.table {
+  width: 1132px;
+  border-spacing: 0;
+}
+
+.list {
+  width: 358px;
+}
