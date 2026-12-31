@@ -1,0 +1,19 @@
+import { expect, type Page, test } from '@playwright/test'
+
+// The expected pictures in tests/figma/ are copies of the Figma exports in design-references/.
+const frames = [
+  { file: '01-desktop.png', width: 1440, height: 1024, prepare: (page: Page) => page.getByRole('region', { name: 'Units sold per week' }).locator('circle').last().hover({ force: true }) },
+  { file: '02-panel.png', width: 1440, height: 1024, prepare: (page: Page) => page.getByRole('button', { name: 'Rainbow stacking rings' }).click() },
+  { file: '03-mobile.png', width: 393, height: 1581, prepare: async () => {} },
+]
+
+for (const { file, width, height, prepare } of frames) {
+  test(`${file} matches Figma`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    // The 3D model never arrives, so the viewer keeps showing the same toy picture as Figma.
+    await page.route(/\.glb$/, () => {})
+    await page.goto('/')
+    await prepare(page)
+    await expect(page).toHaveScreenshot(file, { maxDiffPixelRatio: 0.02 })
+  })
+}

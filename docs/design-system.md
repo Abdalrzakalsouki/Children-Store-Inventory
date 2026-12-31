@@ -384,13 +384,13 @@ export const restock = {
 };
 
 export const kpis = [
-  { label: "Products",             value: 128, caption: "Across 4 categories",       tone: "accent"  },
-  { label: "Low stock",            value: 7,   caption: "At or below reorder point", tone: "warning" },
-  { label: "Out of stock",         value: 3,   caption: "Not available to sell",     tone: "danger"  },
-  { label: "Units sold this week", value: 412, caption: "+8% vs last week",          tone: "accent"  },
+  { id: "products", label: "Products", value: 128, caption: "Across 4 categories", tone: "neutral", icon: "package" },
+  { id: "low", label: "Low stock", value: 7, caption: "At or below reorder point", tone: "warning", icon: "alert-triangle" },
+  { id: "out", label: "Out of stock", value: 3, caption: "Not available to sell", tone: "danger", icon: "alert-triangle" },
+  { id: "sold", label: "Units sold this week", shortLabel: "Sold this week", value: 412, caption: "+8% vs last week", tone: "accent", icon: "shopping-bag" },
 ];
 
-export const currentWeekTooltip = { title: "Week 48 · 23–29 Nov", value: "412 units sold · +8%" };
+// The chart tooltip text is computed from data/sales.json.
 export const bestSeller = { sku: "TOY-2087", soldThisWeek: 18 };
 export const defaultSupplierNote = "delivers in 5–7 days";
 export const user = { initials: "RK", name: "Rosa Kramer", role: "Store manager" };
