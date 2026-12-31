@@ -11,3 +11,5 @@
 'Extract any required assets, such as images and typography, into the assets folder'
 
 4. Verification step: Make sure everything looks correct.
+
+5. Brainstorm, determine the stack and tools
