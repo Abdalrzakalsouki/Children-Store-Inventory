@@ -1,5 +1,5 @@
 [
   { "sku": "BOK-2210", "name": "Bedtime stories box set", "category": "Books", "age": "3–6 years",   "stock": 0,  "price": 34.50, "soldLast4Weeks": 30, "suggestedQty": 32 },
   { "sku": "TOY-1042", "name": "Rainbow stacking rings",  "category": "Toys",  "age": "6–18 months", "stock": 4,  "price": 18.95, "soldLast4Weeks": 38, "suggestedQty": 36 },
-  { "sku": "TOY-2087", "name": "Sky Hopper biplane",      "category": "Toys",  "age": "3+ years",    "stock": 54, "price": 24.95, "soldLast4Weeks": 72, "suggestedQty": 20 }
+  { "sku": "TOY-2087", "name": "Sky Hopper biplane",      "category": "Toys",  "age": "3+ years",    "stock": 54, "price": 24.95, "soldLast4Weeks": 72, "suggestedQty": 20, "thumbnailTone": "green" }
 ]

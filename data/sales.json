@@ -1,12 +1,11 @@
 {
   "weeks": [
-    { "week": 43, "units": 274 },
-    { "week": 44, "units": 322 },
-    { "week": 45, "units": 348 },
-    { "week": 46, "units": 336 },
-    { "week": 47, "units": 381 },
-    { "week": 48, "units": 412 }
+    { "week": 43, "units": 274, "dates": "19–25 Oct" },
+    { "week": 44, "units": 322, "dates": "26 Oct–1 Nov" },
+    { "week": 45, "units": 348, "dates": "2–8 Nov" },
+    { "week": 46, "units": 336, "dates": "9–15 Nov" },
+    { "week": 47, "units": 381, "dates": "16–22 Nov" },
+    { "week": 48, "units": 412, "dates": "23–29 Nov" }
   ],
-  "average": 346,
-  "currentWeekTooltip": { "title": "Week 48 · 23–29 Nov", "value": "412 units sold · +8%" }
+  "average": 346
 }

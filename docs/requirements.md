@@ -18,7 +18,8 @@ Build screens 01–03 as one working page for a children's store inventory dashb
 ### Restock side panel
 
 - [ ] Clicking a table row (Products table) opens the side panel.
-- [ ] The panel shows the clicked product.- [ ] ✕, Cancel and Esc close it. The prototype also closes it on a scrim click and on Place reorder.
+- [ ] The panel shows the clicked product.
+- [ ] ✕, Cancel and Esc close it. The prototype also closes it on a scrim click and on Place reorder.
 - [ ] Supplier options: Tiny Steps Toys BV (default), Happy Hands Trading, Nordic Play Supply. A native select is fine.
 - [ ] Full width on mobile.
 
