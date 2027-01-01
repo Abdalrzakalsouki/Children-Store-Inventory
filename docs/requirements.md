@@ -10,41 +10,41 @@ Build screens 01–03 as one working page for a children's store inventory dashb
 
 ### Dashboard
 
-- [ ] Sidebar, page header, four summary (KPI) cards, weekly sales chart, best seller card and product table.
-- [ ] Chart shows weeks 43–48: 274, 322, 348, 336, 381, 412. Y axis 250–450. Dashed line for the average (346).
-- [ ] Chart tooltip shows on hover on desktop and on tap on mobile.
-- [ ] Product status: stock 0 → Out of stock, stock ≤ 10 → Low stock, otherwise In stock.
+- [x] Sidebar, page header, four summary (KPI) cards, weekly sales chart, best seller card and product table.
+- [x] Chart shows weeks 43–48: 274, 322, 348, 336, 381, 412. Y axis 250–450. Dashed line for the average (346).
+- [x] Chart tooltip shows on hover on desktop and on tap on mobile.
+- [x] Product status: stock 0 → Out of stock, stock ≤ 10 → Low stock, otherwise In stock.
 
 ### Restock side panel
 
-- [ ] Clicking a table row (Products table) opens the side panel.
-- [ ] The panel shows the clicked product.
-- [ ] ✕, Cancel and Esc close it. The prototype also closes it on a scrim click and on Place reorder.
-- [ ] Supplier options: Tiny Steps Toys BV (default), Happy Hands Trading, Nordic Play Supply. A native select is fine.
-- [ ] Full width on mobile.
+- [x] Clicking a table row (Products table) opens the side panel.
+- [x] The panel shows the clicked product.
+- [x] ✕, Cancel and Esc close it. The prototype also closes it on a scrim click and on Place reorder.
+- [x] Supplier options: Tiny Steps Toys BV (default), Happy Hands Trading, Nordic Play Supply. A native select is fine.
+- [x] Full width on mobile.
 
 ### Best seller 3D viewer
 
-- [ ] Loads `toy-biplane.glb`.
-- [ ] Drag rotates the toy 360° (one finger on touch).
-- [ ] Rotate buttons turn it 45°.
-- [ ] Zoom with scroll, pinch, or + and − buttons, from 1x to 2x.
-- [ ] Never rotates on its own.
+- [x] Loads `toy-biplane.glb`.
+- [x] Drag rotates the toy 360° (one finger on touch).
+- [x] Rotate buttons turn it 45°.
+- [x] Zoom with scroll, pinch, or + and − buttons, from 1x to 2x.
+- [x] Never rotates on its own.
 
 ## Responsive
 
-- [ ] Desktop at 1440×1024, also fits 1280×800.
-- [ ] Below 1280px use the mobile layout; it stretches from 320 to 480px and the page may scroll.
-- [ ] On mobile the table becomes a list; tapping a product opens the same side panel (full width).
-- [ ] The mobile menu button is visual only.
+- [x] Desktop at 1440×1024, also fits 1280×800.
+- [x] Below 1280px use the mobile layout; it stretches from 320 to 480px and the page may scroll.
+- [x] On mobile the table becomes a list; tapping a product opens the same side panel (full width).
+- [x] The mobile menu button is visual only.
 
 ## Design
 
-- [ ] Colours, spacing and text come from the file's variables and styles.
+- [x] Colours, spacing and text come from the file's variables and styles.
 
 ## Data
 
-- [ ] Mock everything locally. No API.
+- [x] Mock everything locally. No API.
 
 | Product                 | SKU      | Category | Age         | Stock | Price  | Status       |
 | ----------------------- | -------- | -------- | ----------- | ----- | ------ | ------------ |
@@ -60,4 +60,4 @@ Build screens 01–03 as one working page for a children's store inventory dashb
 ## Deliverables
 
 - [ ] Repository link.
-- [ ] Short README: how to run it and the choices you made.
+- [x] Short README: how to run it and the choices you made.

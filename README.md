@@ -1,0 +1,39 @@
+# Little Lark: inventory dashboard
+
+A one-page inventory dashboard for a children's store, built from a Figma file. All data is mocked in `data/`.
+
+## Run it
+
+Needs Node 22.12 or newer and [pnpm](https://pnpm.io).
+
+```bash
+pnpm install
+pnpm dev                              # http://localhost:5173
+pnpm build                            # type-check and build into dist/
+pnpm lint
+pnpm exec playwright install chromium # once, before the first test run
+pnpm test
+```
+
+With `pnpm dev` running, `/gallery.html` shows the small reusable components in all their states.
+
+## Choices
+
+- **Vite, React and TypeScript.** One page with local data needs no server or router.
+- **CSS Modules with CSS variables.** The variables in `src/styles/tokens.css` are the Figma tokens, one to one.
+- **Recharts** for the chart. Its `bumpX` curve is the same shape as the line in Figma.
+- **model-viewer** for the 3D toy. It loads after the page because it is about 1 MB.
+- **Native elements** for the dialog, select, radios and switch, so keyboard and screen reader support come from the browser.
+
+## Where it differs from the Figma file
+
+- **481–1279px** is not designed. It uses the mobile layout in a column of at most 720px, and the restock panel stays 440px wide.
+- **The 3D model is repaired.** In the supplied `toy-biplane.glb`, 12 of the 16 parts are inside-out and the colours are stored in the wrong colour space. The app loads a corrected copy, `toy-biplane-fixed.glb`, and the supplied file is unchanged. Its yellow is slightly warmer than in Figma's preview pictures.
+- **The chart tooltip** shows on hover, focus or tap. Figma draws it open to show that state.
+- **The filter, the mobile menu button and the sidebar links** are visual only, because they are out of scope.
+- **Quantity errors** are handled, but Figma has no design for them. An order needs a whole number of 1 or more; anything else shows an error in Figma's field error style.
+- **The mobile summary labels** are all centred on their icons, as on desktop. In Figma's mobile screen, three of the four sit 5px higher, and the notes give no reason.
+
+## Compare with Figma
+
+`pnpm test tests/figma.spec.ts` compares the page with the Figma exports in `design-references/`. It catches blocks that move or change size, not missing text, which `tests/content.spec.ts` checks. It allows 2% of the pixels to differ, because Figma and the browser space and smooth text slightly differently. On Windows the difference is about 1%. Other systems draw text differently, so it may be higher there. Do not run it with `--update-snapshots`, which would replace the Figma exports.
