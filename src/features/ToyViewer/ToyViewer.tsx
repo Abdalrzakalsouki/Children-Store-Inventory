@@ -1,7 +1,7 @@
 import type { ModelViewerElement } from '@google/model-viewer'
 import { useEffect, useRef, useState } from 'react'
 import modelUrl from '../../../assets/images/toy-biplane-fixed.glb?url'
-import posterUrl from '../../../assets/images/toy-biplane-000.png'
+import posterUrl from '../../../assets/images/toy-biplane-poster.webp'
 import { Icon } from '../../components/Icon/Icon.tsx'
 import { IconButton } from '../../components/IconButton/IconButton.tsx'
 import { cx } from '../../lib/cx.ts'
