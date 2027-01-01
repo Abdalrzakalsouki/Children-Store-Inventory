@@ -1,14 +1,16 @@
 import styles from './App.module.css'
 import { KpiCard } from './components/KpiCard/KpiCard.tsx'
 import { kpis, store } from './data.ts'
-import { BestSellerCard } from './features/BestSellerCard/BestSellerCard.tsx'
 import { AppBar } from './features/AppBar/AppBar.tsx'
+import { BestSellerCard } from './features/BestSellerCard/BestSellerCard.tsx'
+import { ProductsCard } from './features/ProductsCard/ProductsCard.tsx'
 import { SalesChart } from './features/SalesChart/SalesChart.tsx'
 import { Sidebar } from './features/Sidebar/Sidebar.tsx'
 import { useIsDesktop } from './lib/useMediaQuery.ts'
 
 export default function App() {
   const isDesktop = useIsDesktop()
+
   return (
     <div className={styles.page}>
       {isDesktop ? <Sidebar /> : <AppBar />}
@@ -28,6 +30,7 @@ export default function App() {
           <SalesChart />
           <BestSellerCard />
         </div>
+        <ProductsCard />
       </main>
     </div>
   )
