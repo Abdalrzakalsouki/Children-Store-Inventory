@@ -8,14 +8,32 @@ Needs Node 22.12 or newer and [pnpm](https://pnpm.io).
 
 ```bash
 pnpm install
-pnpm dev                              # http://localhost:5173
-pnpm build                            # type-check and build into dist/
-pnpm lint
-pnpm exec playwright install chromium # once, before the first test run
-pnpm test
+pnpm dev      # http://localhost:5173
+pnpm build    # type-check and build into dist/
 ```
 
-With `pnpm dev` running, `/gallery.html` shows the small reusable components in all their states.
+## Storybook
+
+```bash
+pnpm storybook          # http://localhost:6006
+pnpm build-storybook    # build into storybook-static/
+```
+
+It shows every component and page section in its different states, with its props. Hover and focus have no separate stories, because they are real CSS states: use the mouse or the Tab key. Playwright tests them.
+
+`/gallery.html`, with `pnpm dev` running, shows the small components on one page. The Playwright component tests use it.
+
+## Checks
+
+Install the test browser once, before the first test run: `pnpm exec playwright install chromium`.
+
+| Check | Command | What it does |
+| --- | --- | --- |
+| TypeScript | `pnpm typecheck` | Finds type errors |
+| Lint | `pnpm lint` | Finds likely mistakes, with Oxlint |
+| Format | `pnpm format:check` | Checks the code style, with Oxfmt. `pnpm format` fixes it |
+| Page tests | `pnpm test` | Tests the page and compares it with Figma, with Playwright |
+| Story tests | `pnpm exec storybook tools test run` | Tests every story and its accessibility, with Vitest |
 
 ## Choices
 
