@@ -37,3 +37,23 @@ With `pnpm dev` running, `/gallery.html` shows the small reusable components in 
 ## Compare with Figma
 
 `pnpm test tests/figma.spec.ts` compares the page with the Figma exports in `design-references/`. It catches blocks that move or change size. Missing text and wrong colours, corners and fonts are too small a difference, so `tests/content.spec.ts` and `tests/style.spec.ts` check those. The 3D model is not loaded for this comparison, so the toy is the same picture as in Figma; `tests/viewer.spec.ts` compares the model with our own render, `tests/toy.png`. It allows 2% of the pixels to differ, because Figma and the browser space and smooth text slightly differently. On Windows the difference is about 1%. Other systems draw text differently, so it may be higher there. Do not run it with `--update-snapshots`, which would replace the Figma exports.
+
+## Future work
+
+- **Make the visual-only controls work:** the product filter, the mobile menu and the sidebar pages.
+
+**With a real API**
+
+- **Load real data.** This needs loading, empty, error and retry states, and caching so that moving between pages stays fast.
+- **Send reorders to the server.** It must check the quantity again, and the panel needs to show when an order is being sent, has succeeded or has failed.
+- **Make the first load lighter.** The chart library could load separately, as the 3D viewer already does. Lighthouse in CI would then catch slowdowns.
+- **Design the tablet layout.** Widths from 481 to 1279px use the mobile layout for now.
+- **Add dark mode and more languages.** The colours are already CSS variables, but the texts would first have to move out of the components.
+
+**QA**
+
+- Add CI and run all checks (lint, formatting, TypeScript, tests).
+- Add Lighthouse CI and maintain a high score.
+- Add security scans.
+- Add an LLM reviewer step.
+- Add visual regression tests.
