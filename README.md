@@ -69,7 +69,7 @@ Install the test browser once, before the first test run: `pnpm exec playwright 
 - **Make the first load lighter.** The chart library could load separately, as the 3D viewer already does. Lighthouse in CI would then catch slowdowns.
 - **Design the tablet layout.** Widths from 481 to 1279px use the mobile layout for now.
 - **Add dark mode and more languages.** The colours are already CSS variables, but the texts would first have to move out of the components.
-- **Handle SEO.** Public pages need a description, a link preview image and a sitemap. If the dashboard goes behind a login, it should be kept out of search engines instead.
+- **Handle SEO.** Public pages need a link preview image and a sitemap. If the dashboard goes behind a login, it should be kept out of search engines instead.
 
 **QA**
 
