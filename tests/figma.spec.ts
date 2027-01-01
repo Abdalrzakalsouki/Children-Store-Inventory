@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
-// The expected pictures in tests/figma/ are copies of the Figma exports in design-references/.
+// The expected pictures are the Figma exports in design-references/.
 // This catches blocks that move or change size. Missing text is too small a difference, so content.spec.ts checks that.
 const frames = [
   { file: '01-desktop.png', width: 1440, height: 1024, prepare: (page: Page) => page.getByRole('region', { name: 'Units sold per week' }).locator('circle').last().hover({ force: true }) },

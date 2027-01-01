@@ -36,4 +36,4 @@ With `pnpm dev` running, `/gallery.html` shows the small reusable components in 
 
 ## Compare with Figma
 
-`pnpm test tests/figma.spec.ts` compares the page with the Figma exports in `tests/figma/`. It catches blocks that move or change size, not missing text, which `tests/content.spec.ts` checks. It allows 2% of the pixels to differ, because Figma and the browser space and smooth text slightly differently. On Windows the difference is about 1%. Other systems draw text differently, so it may be higher there. Do not run it with `--update-snapshots`, which would replace the Figma exports.
+`pnpm test tests/figma.spec.ts` compares the page with the Figma exports in `design-references/`. It catches blocks that move or change size, not missing text, which `tests/content.spec.ts` checks. It allows 2% of the pixels to differ, because Figma and the browser space and smooth text slightly differently. On Windows the difference is about 1%. Other systems draw text differently, so it may be higher there. Do not run it with `--update-snapshots`, which would replace the Figma exports.
