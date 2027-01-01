@@ -74,7 +74,7 @@ Install the test browser once, before the first test run: `pnpm exec playwright 
 **QA**
 
 - Add CI and run all checks (lint, formatting, TypeScript, tests).
-- Add Lighthouse CI and maintain a high score.
+- Add Lighthouse CI and reach a high score. Performance on mobile is the weak spot, mainly because of the 3D viewer, which could load only when someone uses it.
 - Add security scans.
 - Add an LLM reviewer step.
 - Add visual regression tests.
