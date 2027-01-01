@@ -7,11 +7,12 @@ import { IconButton } from '../../components/IconButton/IconButton.tsx'
 import { cx } from '../../lib/cx.ts'
 import styles from './ToyViewer.module.css'
 
+// The package types its element, but not its JSX tag, so React needs to be told about it.
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
       'model-viewer': DetailedHTMLProps<HTMLAttributes<ModelViewerElement>, ModelViewerElement> &
-        Record<string, unknown>
+        Pick<ModelViewerElement, 'src' | 'alt'> & { class?: string }
     }
   }
 }
