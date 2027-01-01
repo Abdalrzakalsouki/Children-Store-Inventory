@@ -52,11 +52,6 @@
   outline: 0;
   background: transparent;
   font: var(--text-body-regular);
-  appearance: textfield;
-}
-
-.input::-webkit-inner-spin-button {
-  appearance: none;
 }
 
 .input:disabled {

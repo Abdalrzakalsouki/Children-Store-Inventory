@@ -42,20 +42,16 @@
   .page {
     display: flex;
     gap: var(--space-3);
-    height: 100dvh;
+    min-height: 100dvh;
     padding: var(--space-3);
   }
 
   .main {
     flex: 1;
+    min-width: 0;
     max-width: none;
     margin: 0;
-    overflow-y: auto;
     padding: var(--space-4) var(--space-5);
-  }
-
-  .main > * {
-    flex: none;
   }
 
   .kpis {

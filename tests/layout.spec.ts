@@ -16,6 +16,16 @@ for (const width of [320, 393, 480, 768, 1279, 1280, 1440]) {
   })
 }
 
+test('keys scroll a short desktop page, and the sidebar stays in view', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  const sidebar = page.getByRole('complementary')
+  const before = await sidebar.boundingBox()
+  await page.keyboard.press('End')
+  await expect(page.getByText('SKU TOY-2087')).toBeInViewport({ ratio: 1 })
+  expect(await sidebar.boundingBox()).toEqual(before)
+})
+
 test('desktop blocks match the Figma frame', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1024 })
   await page.goto('/')

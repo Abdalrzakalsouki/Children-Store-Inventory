@@ -10,6 +10,7 @@ test.beforeEach(async ({ page }) => {
 test('Table header cell: sorted columns are announced', async ({ page }) => {
   const header = page.getByRole('columnheader', { name: 'Right sorted' })
   await expect(header).toHaveAttribute('aria-sort', 'ascending')
+  await expect(header.locator('svg')).toHaveCSS('color', color.iconPrimary)
   await expect(header).toHaveCSS('color', color.textPrimary)
 })
 

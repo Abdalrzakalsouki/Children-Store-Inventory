@@ -93,7 +93,8 @@ export function SalesChart() {
           axisLine={false}
           tickLine={false}
           tickMargin={2}
-          tick={{ className: styles.tick }}
+          // Recharts sets its own grey unless it gets a fill.
+          tick={{ className: styles.tick, fill: 'var(--color-text-tertiary)', dy: -1 }}
         />
         <XAxis
           dataKey="week"

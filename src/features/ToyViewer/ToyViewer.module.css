@@ -17,6 +17,15 @@
   --poster-color: transparent;
 }
 
+/* model-viewer draws its own focus ring inside its edge. Cut that off and use ours, around the whole stage. */
+.focused {
+  outline: 2px solid var(--color-border-focus);
+}
+
+.focused .viewer {
+  clip-path: inset(3px);
+}
+
 /* Shown while the 3D model loads, and if it cannot load. */
 .poster {
   position: absolute;
@@ -73,7 +82,10 @@
   pointer-events: auto;
 }
 
+/* Figma draws it 2px above the centre of the buttons. */
 .hint {
+  position: relative;
+  top: -2px;
   display: inline-flex;
   align-items: center;
   gap: var(--space-1-5);

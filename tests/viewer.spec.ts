@@ -1,5 +1,6 @@
 import type { ModelViewerElement } from '@google/model-viewer'
 import { expect, type Locator, test } from '@playwright/test'
+import { color } from './tokens.ts'
 
 test.use({ viewport: { width: 1440, height: 1024 } })
 
@@ -26,9 +27,12 @@ test('rotate buttons turn the toy 45° and it never turns on its own', async ({ 
   expect(await angle(viewer)).toBeCloseTo(start, 3)
 
   await page.getByRole('button', { name: 'Rotate right' }).click()
-  await expect.poll(async () => Math.abs((await angle(viewer)) - start)).toBeCloseTo(45, 0)
+  // The camera's angle goes down as the toy turns right, the same as when dragging right.
+  await expect.poll(async () => (await angle(viewer)) - start).toBeCloseTo(-45, 0)
   await page.getByRole('button', { name: 'Rotate left' }).click()
-  await expect.poll(async () => Math.abs((await angle(viewer)) - start)).toBeCloseTo(0, 0)
+  await expect.poll(async () => (await angle(viewer)) - start).toBeCloseTo(0, 0)
+  await page.getByRole('button', { name: 'Rotate left' }).click()
+  await expect.poll(async () => (await angle(viewer)) - start).toBeCloseTo(45, 0)
 })
 
 test('dragging turns the toy past a full circle', async ({ page }) => {
@@ -42,7 +46,7 @@ test('dragging turns the toy past a full circle', async ({ page }) => {
     await page.mouse.move(box.x + 220, y, { steps: 10 })
     await page.mouse.up()
   }
-  await expect.poll(async () => Math.abs((await angle(viewer)) - start)).toBeGreaterThan(360)
+  await expect.poll(async () => (await angle(viewer)) - start).toBeLessThan(-360)
 })
 
 test('zoom goes from 1x to 2x with buttons and scroll', async ({ page }) => {
@@ -72,6 +76,25 @@ test('dragging from the very centre of the toy turns it', async ({ page }) => {
   await page.mouse.move(x + 100, y, { steps: 10 })
   await page.mouse.up()
   await expect.poll(async () => Math.abs((await angle(viewer)) - start)).toBeGreaterThan(45)
+})
+
+test('the toy area shows our focus ring', async ({ page }) => {
+  const stage = page.locator('div:has(> model-viewer)')
+  await expect(stage).toHaveCSS('outline-style', 'none')
+  await page.getByRole('region', { name: 'Best seller' }).click({ position: { x: 5, y: 5 } })
+  await page.keyboard.press('Tab')
+  await expect(page.locator('model-viewer')).toBeFocused()
+  await expect(stage).toHaveCSS('outline', `2px solid ${color.focus}`)
+})
+
+test('the picture stays and the controls go when the browser cannot draw 3D', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null
+  })
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Zoom in' })).toBeHidden()
+  await expect(page.getByText('Drag to rotate')).toBeHidden()
+  await expect(page.locator('model-viewer img')).toBeVisible()
 })
 
 test('the picture stays and the controls go when the model cannot load', async ({ page }) => {
