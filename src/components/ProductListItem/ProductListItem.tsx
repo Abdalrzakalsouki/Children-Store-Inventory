@@ -39,9 +39,7 @@ export function ProductListItem({ product, selected = false, onSelect }: Product
         <div className={styles.status}>
           <StockBadge stock={product.stock} />
           {status !== 'out' && (
-            <span className={cx(styles.stock, status === 'low' && styles.low)}>
-              {product.stock} in stock
-            </span>
+            <span className={cx(styles.stock, status === 'low' && styles.low)}>{product.stock} in stock</span>
           )}
         </div>
       </div>

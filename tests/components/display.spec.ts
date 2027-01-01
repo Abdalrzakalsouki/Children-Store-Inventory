@@ -9,7 +9,11 @@ test.beforeEach(async ({ page }) => {
 
 test('Badge: the meter shows 3, 1 or 0 filled bars', async ({ page }) => {
   const group = page.getByRole('region', { name: 'Badge' })
-  for (const [label, faded] of [['In stock', 0], ['Low stock', 2], ['Out of stock', 3]] as const) {
+  for (const [label, faded] of [
+    ['In stock', 0],
+    ['Low stock', 2],
+    ['Out of stock', 3],
+  ] as const) {
     const bars = group.getByText(label).locator('[aria-hidden] > span')
     await expect(bars).toHaveCount(3)
     const opacities = await bars.evaluateAll((all) => all.map((bar) => getComputedStyle(bar).opacity))
@@ -23,7 +27,12 @@ test('Avatar, thumbnails and KPI cards use the right tones', async ({ page }) =>
   const thumbnails = page.getByRole('region', { name: 'Product thumbnail' }).locator('[aria-hidden]')
   const background = (all: Element[]) => all.map((el) => getComputedStyle(el).backgroundColor)
   // Blue, teal, amber and green for the four categories, then the large blue one.
-  const [blue, teal, amber, green] = ['rgb(239, 246, 255)', 'rgb(204, 251, 241)', 'rgb(255, 247, 230)', 'rgb(236, 253, 243)']
+  const [blue, teal, amber, green] = [
+    'rgb(239, 246, 255)',
+    'rgb(204, 251, 241)',
+    'rgb(255, 247, 230)',
+    'rgb(236, 253, 243)',
+  ]
   expect(await thumbnails.evaluateAll(background)).toEqual([blue, teal, amber, green, blue])
   await expect(thumbnails.first()).toHaveCSS('width', '32px')
   await expect(thumbnails.last()).toHaveCSS('width', '44px')

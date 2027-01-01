@@ -27,7 +27,12 @@ function WeekDot({ cx, cy, index }: DotProps) {
 
 type TickProps = { x?: number | string; y?: number | string; index?: number; payload?: { value: number } }
 
-function WeekTooltip({ active, label, coordinate, height }: {
+function WeekTooltip({
+  active,
+  label,
+  coordinate,
+  height,
+}: {
   active?: boolean
   label?: string | number
   coordinate?: { x?: number }
@@ -41,10 +46,7 @@ function WeekTooltip({ active, label, coordinate, height }: {
   const plotHeight = height - plotTop - plotBottomGap
   const y = plotTop + ((domain[1] - units) / (domain[1] - domain[0])) * plotHeight
   return (
-    <div
-      className={index === lastIndex ? styles.tooltipLast : styles.tooltip}
-      style={{ left: coordinate?.x, top: y }}
-    >
+    <div className={index === lastIndex ? styles.tooltipLast : styles.tooltip} style={{ left: coordinate?.x, top: y }}>
       <ChartTooltip title={`Week ${week} · ${dates}`} value={`${units} units sold${change}`} />
     </div>
   )
@@ -130,12 +132,7 @@ export function SalesChart() {
           animationDuration={280}
           animationEasing="cubic-bezier(0.2,0,0,1)"
         />
-        <ReferenceLine
-          y={average}
-          stroke="var(--color-chart-average)"
-          strokeWidth={1.5}
-          strokeDasharray="4 3"
-        />
+        <ReferenceLine y={average} stroke="var(--color-chart-average)" strokeWidth={1.5} strokeDasharray="4 3" />
       </AreaChart>
       <table className="sr-only">
         <caption>Units sold per week, six-week average {average}</caption>
