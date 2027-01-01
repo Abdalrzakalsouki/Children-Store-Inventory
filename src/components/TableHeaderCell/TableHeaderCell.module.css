@@ -20,3 +20,7 @@
   gap: var(--space-1);
   vertical-align: middle;
 }
+
+.content svg {
+  color: var(--color-icon-primary);
+}

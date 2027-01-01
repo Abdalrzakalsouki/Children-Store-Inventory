@@ -27,6 +27,9 @@ const viewHeight = (fieldOfView: number) => Math.tan((fieldOfView * Math.PI) / 3
 /** The field of view that shows half the height, which is exactly 2x zoom. */
 const zoomedFrom = (fit: number) => (Math.atan(viewHeight(fit) / 2) * 360) / Math.PI
 
+/** model-viewer draws with WebGL 2, and fails without an error event when the browser has none. */
+const canDraw3D = () => document.createElement('canvas').getContext('webgl2') !== null
+
 const orbit = (angle: number | string) => `${angle} ${TILT}deg ${DISTANCE}`
 
 export function ToyViewer({ name }: { name: string }) {
@@ -34,11 +37,13 @@ export function ToyViewer({ name }: { name: string }) {
   const angle = useRef(START_ANGLE)
   const [zoom, setZoom] = useState<'fit' | 'between' | 'max'>('fit')
   const [failed, setFailed] = useState(false)
+  const [focused, setFocused] = useState(false)
 
   useEffect(() => {
     // about 1 MB, so it loads after the page
     const onError = () => setFailed(true)
-    import('@google/model-viewer').catch(onError)
+    if (canDraw3D()) import('@google/model-viewer').catch(onError)
+    else onError()
 
     const viewer = ref.current
     const onCameraChange = (event: Event) => {
@@ -63,6 +68,7 @@ export function ToyViewer({ name }: { name: string }) {
     }
   }, [])
 
+  // The camera turns, not the toy, so a smaller angle turns the toy to the right.
   const rotate = (degrees: number) => {
     if (!ref.current) return
     angle.current += degrees
@@ -75,7 +81,7 @@ export function ToyViewer({ name }: { name: string }) {
 
   // Without the model, only its picture is left, so there is nothing to control.
   return (
-    <div className={cx(styles.stage, failed && styles.failed)}>
+    <div className={cx(styles.stage, failed && styles.failed, focused && styles.focused)}>
       <svg
         aria-hidden="true"
         className={cx(styles.ring, zoom !== 'fit' && styles.hidden)}
@@ -92,6 +98,9 @@ export function ToyViewer({ name }: { name: string }) {
         src={modelUrl}
         alt={`3D model of the ${name}`}
         camera-controls=""
+        // CSS cannot see keyboard focus inside model-viewer from out here.
+        onFocus={() => setFocused(!!ref.current?.shadowRoot?.activeElement?.matches(':focus-visible'))}
+        onBlur={() => setFocused(false)}
         disable-pan=""
         disable-tap=""
         interaction-prompt="none"
@@ -115,12 +124,12 @@ export function ToyViewer({ name }: { name: string }) {
         <IconButton icon="zoom-out" label="Zoom out" aria-disabled={zoom === 'fit'} onClick={() => zoomTo(FIT)} />
       </div>
       <div className={styles.rotate}>
-        <IconButton icon="rotate-ccw" label="Rotate left" onClick={() => rotate(-STEP)} />
+        <IconButton icon="rotate-ccw" label="Rotate left" onClick={() => rotate(STEP)} />
         <span className={styles.hint}>
           <Icon name="rotate-3d" size={16} strokeWidth={2} />
           Drag to rotate
         </span>
-        <IconButton icon="rotate-cw" label="Rotate right" onClick={() => rotate(STEP)} />
+        <IconButton icon="rotate-cw" label="Rotate right" onClick={() => rotate(-STEP)} />
       </div>
     </div>
   )

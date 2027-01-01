@@ -57,7 +57,7 @@
 }
 
 .stock {
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
   font: var(--text-caption-regular);
 }
 

@@ -65,10 +65,10 @@ export function RestockPanel({ product, titleId, descriptionId, quantityRef, onC
         <TextField
           ref={quantityRef}
           label="Quantity to order"
-          type="number"
+          // Not type="number", because scrolling over that changes the amount.
+          inputMode="numeric"
+          pattern="0*[1-9][0-9]*"
           name="quantity"
-          min={1}
-          step={1}
           required
           defaultValue={product.suggestedQty}
           suffix="units"

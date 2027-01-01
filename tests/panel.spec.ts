@@ -53,10 +53,19 @@ test.describe('desktop', () => {
     await expect(page.getByRole('button', { name: 'Rainbow stacking rings' })).toBeFocused()
   })
 
+  test('scrolling over the quantity does not change it', async ({ page }) => {
+    const quantity = (await open(page, 'Rainbow stacking rings')).getByLabel('Quantity to order')
+    await expect(quantity).toBeFocused()
+    await quantity.hover()
+    await page.mouse.wheel(0, -100)
+    await page.waitForTimeout(300)
+    await expect(quantity).toHaveValue('36')
+  })
+
   test('an invalid quantity shows an error, and reopening starts fresh', async ({ page }) => {
     const panel = await open(page, 'Rainbow stacking rings')
     const quantity = panel.getByLabel('Quantity to order')
-    for (const invalid of ['0', '', '1.5']) {
+    for (const invalid of ['0', '', '1.5', '-3', 'ten']) {
       await quantity.fill(invalid)
       await panel.getByRole('button', { name: 'Place reorder' }).click()
       await expect(quantity).toHaveAccessibleDescription('Enter a whole number of 1 or more.')

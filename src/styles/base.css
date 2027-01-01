@@ -42,6 +42,14 @@ html:has(dialog[open]) {
   overflow: hidden;
 }
 
+/* Keep room for the scrollbar that this hides, so the page does not move.
+   Not on phones, where the panel covers the page, or from 1024px high, where the desktop page fits. */
+@media (min-width: 481px) and ((max-width: 1279px) or (max-height: 1023px)) {
+  html:has(dialog[open]) {
+    scrollbar-gutter: stable;
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
