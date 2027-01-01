@@ -19,6 +19,11 @@ test.beforeEach(async ({ page }) => {
     .toBe(true)
 })
 
+test('the repaired model is shown, with its parts the right way out', async ({ page }) => {
+  // toy.png is our own render, because Figma's preview pictures have slightly different colours and light.
+  await expect(page.locator('model-viewer')).toHaveScreenshot(['tests', 'toy.png'], { maxDiffPixelRatio: 0.03 })
+})
+
 test('rotate buttons turn the toy 45° and it never turns on its own', async ({ page }) => {
   const viewer = page.locator('model-viewer')
   const start = await angle(viewer)
