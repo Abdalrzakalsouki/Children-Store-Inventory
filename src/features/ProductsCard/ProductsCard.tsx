@@ -43,7 +43,13 @@ export function ProductsCard() {
         subtitle={`Needs attention first · ${isDesktop ? 'select a product to restock it' : 'tap to restock'}`}
         className={styles.card}
         action={
-          <SegmentedControl label="Filter products" options={filters} value={filter} onChange={setFilter} className={styles.filter} />
+          <SegmentedControl
+            label="Filter products"
+            options={filters}
+            value={filter}
+            onChange={setFilter}
+            className={styles.filter}
+          />
         }
       >
         {isDesktop ? (

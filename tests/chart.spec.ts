@@ -11,7 +11,12 @@ test.describe('desktop', () => {
     const card = (await chart.boundingBox())!
     // Point centres in Figma, relative to the card.
     const expected = [
-      [120.5, 380], [239.5, 297.9], [358.5, 253.4], [477.5, 273.9], [596.5, 197], [715.5, 144],
+      [120.5, 380],
+      [239.5, 297.9],
+      [358.5, 253.4],
+      [477.5, 273.9],
+      [596.5, 197],
+      [715.5, 144],
     ]
     for (const [index, [x, y]] of expected.entries()) {
       const box = (await dots.nth(index).boundingBox())!

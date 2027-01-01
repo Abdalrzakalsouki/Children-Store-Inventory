@@ -4,8 +4,19 @@ import { expect, type Page, test } from '@playwright/test'
 // This catches blocks that move or change size. Missing text and wrong colours are too small a difference,
 // so content.spec.ts and style.spec.ts check those.
 const frames = [
-  { file: '01-desktop.png', width: 1440, height: 1024, prepare: (page: Page) => page.getByRole('region', { name: 'Units sold per week' }).locator('circle').last().hover({ force: true }) },
-  { file: '02-panel.png', width: 1440, height: 1024, prepare: (page: Page) => page.getByRole('button', { name: 'Rainbow stacking rings' }).click() },
+  {
+    file: '01-desktop.png',
+    width: 1440,
+    height: 1024,
+    prepare: (page: Page) =>
+      page.getByRole('region', { name: 'Units sold per week' }).locator('circle').last().hover({ force: true }),
+  },
+  {
+    file: '02-panel.png',
+    width: 1440,
+    height: 1024,
+    prepare: (page: Page) => page.getByRole('button', { name: 'Rainbow stacking rings' }).click(),
+  },
   { file: '03-mobile.png', width: 393, height: 1581, prepare: async () => {} },
 ]
 

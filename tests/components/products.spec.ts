@@ -21,8 +21,14 @@ test('Product row: default, hover, selected and stock colours', async ({ page })
   await expect(row('Rainbow stacking rings')).toHaveCSS('background-color', color.selected)
   await expect(row('Rainbow stacking rings')).toHaveCSS('height', '52px')
   await expect(row('Sky Hopper biplane').getByText('S', { exact: true })).toHaveCSS('background-color', color.success)
-  await expect(row('Rainbow stacking rings').getByRole('cell', { name: '4', exact: true })).toHaveCSS('color', color.textWarning)
-  await expect(row('Bedtime stories').getByRole('cell', { name: '0', exact: true })).toHaveCSS('color', color.textDanger)
+  await expect(row('Rainbow stacking rings').getByRole('cell', { name: '4', exact: true })).toHaveCSS(
+    'color',
+    color.textWarning,
+  )
+  await expect(row('Bedtime stories').getByRole('cell', { name: '0', exact: true })).toHaveCSS(
+    'color',
+    color.textDanger,
+  )
 })
 
 test('Product list item: selected, and no stock text when out of stock', async ({ page }) => {

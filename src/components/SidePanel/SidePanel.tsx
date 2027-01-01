@@ -12,14 +12,7 @@ type SidePanelProps = {
 }
 
 /** Native modal dialog: the browser handles Esc, the focus trap and returning focus. */
-export function SidePanel({
-  open,
-  onClose,
-  initialFocus,
-  labelledBy,
-  describedBy,
-  children,
-}: SidePanelProps) {
+export function SidePanel({ open, onClose, initialFocus, labelledBy, describedBy, children }: SidePanelProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const pressedScrim = useRef(false)
 

@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
     "lint": "oxlint",
+    "format": "oxfmt src tests .storybook vite.config.ts playwright.config.ts",
+    "format:check": "oxfmt --check src tests .storybook vite.config.ts playwright.config.ts",
     "preview": "vite preview",
     "test": "playwright test",
     "storybook": "storybook dev -p 6006",
@@ -30,6 +33,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/browser-playwright": "^5.1.2",
+    "oxfmt": "^0.85.0",
     "oxlint": "^1.98.0",
     "playwright": "^1.66.1",
     "storybook": "^11.1.2",

@@ -42,7 +42,10 @@ test('Select and input field show focus in high-contrast mode', async ({ page })
   await page.emulateMedia({ forcedColors: 'active' })
   const input = page.getByRole('region', { name: 'Input field' }).getByLabel('Default')
   const select = page.getByRole('combobox', { name: 'Supplier' })
-  for (const [field, ring] of [[input, input.locator('..')], [select, select]] as const) {
+  for (const [field, ring] of [
+    [input, input.locator('..')],
+    [select, select],
+  ] as const) {
     const before = await ring.screenshot()
     await field.focus()
     await expect(ring).toHaveCSS('outline-style', 'solid')

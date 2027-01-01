@@ -120,7 +120,12 @@ export function ToyViewer({ name }: { name: string }) {
         <div slot="pan-target" />
       </model-viewer>
       <div className={styles.zoom}>
-        <IconButton icon="zoom-in" label="Zoom in" aria-disabled={zoom === 'max'} onClick={() => zoomTo(zoomedFrom(FIT))} />
+        <IconButton
+          icon="zoom-in"
+          label="Zoom in"
+          aria-disabled={zoom === 'max'}
+          onClick={() => zoomTo(zoomedFrom(FIT))}
+        />
         <IconButton icon="zoom-out" label="Zoom out" aria-disabled={zoom === 'fit'} onClick={() => zoomTo(FIT)} />
       </div>
       <div className={styles.rotate}>

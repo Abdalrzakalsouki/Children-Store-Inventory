@@ -4,9 +4,30 @@ import { expect, type Page, test } from '@playwright/test'
 test.describe.configure({ mode: 'parallel' })
 
 const products = [
-  { name: 'Bedtime stories box set', details: 'SKU BOK-2210 · Books · 3–6 years', stock: '0', sold: '30', perWeek: 'About 8 a week', quantity: '32' },
-  { name: 'Rainbow stacking rings', details: 'SKU TOY-1042 · Toys · 6–18 months', stock: '4', sold: '38', perWeek: 'About 10 a week', quantity: '36' },
-  { name: 'Sky Hopper biplane', details: 'SKU TOY-2087 · Toys · 3+ years', stock: '54', sold: '72', perWeek: 'About 18 a week', quantity: '20' },
+  {
+    name: 'Bedtime stories box set',
+    details: 'SKU BOK-2210 · Books · 3–6 years',
+    stock: '0',
+    sold: '30',
+    perWeek: 'About 8 a week',
+    quantity: '32',
+  },
+  {
+    name: 'Rainbow stacking rings',
+    details: 'SKU TOY-1042 · Toys · 6–18 months',
+    stock: '4',
+    sold: '38',
+    perWeek: 'About 10 a week',
+    quantity: '36',
+  },
+  {
+    name: 'Sky Hopper biplane',
+    details: 'SKU TOY-2087 · Toys · 3+ years',
+    stock: '54',
+    sold: '72',
+    perWeek: 'About 18 a week',
+    quantity: '20',
+  },
 ]
 
 const screens = [
@@ -85,7 +106,12 @@ for (const { screen, viewport, hasTouch } of screens) {
       const chart = page.getByRole('region', { name: 'Units sold per week' })
       const table = chart.getByRole('table', { name: 'Units sold per week, six-week average 346' })
       await expect(table.getByRole('row')).toHaveText([
-        'Week 43274', 'Week 44322', 'Week 45348', 'Week 46336', 'Week 47381', 'Week 48412',
+        'Week 43274',
+        'Week 44322',
+        'Week 45348',
+        'Week 46336',
+        'Week 47381',
+        'Week 48412',
       ])
       for (const tick of ['250', '350', '450']) await expect(chart.getByText(tick, { exact: true })).toBeVisible()
       // Playwright calls a flat line hidden because it has no height, so check its value.
@@ -118,7 +144,11 @@ test('a product can be restocked with only the keyboard', async ({ page }) => {
   await page.keyboard.press('ControlOrMeta+A')
   await page.keyboard.type('12')
   await expect(panel.getByLabel('Quantity to order')).toHaveValue('12')
-  for (const next of [panel.getByLabel('Supplier'), panel.getByRole('button', { name: 'Cancel' }), panel.getByRole('button', { name: 'Place reorder' })]) {
+  for (const next of [
+    panel.getByLabel('Supplier'),
+    panel.getByRole('button', { name: 'Cancel' }),
+    panel.getByRole('button', { name: 'Place reorder' }),
+  ]) {
     await page.keyboard.press('Tab')
     await expect(next).toBeFocused()
   }
@@ -157,7 +187,12 @@ test.describe('touch', () => {
     await gesture(steps.map((move) => [{ x: x + move, y }]))
     await expect.poll(async () => Math.abs((await camera()).angle - start.angle)).toBeGreaterThan(30)
 
-    await gesture(steps.map((move) => [{ x: x - 20 - move, y }, { x: x + 20 + move, y }]))
+    await gesture(
+      steps.map((move) => [
+        { x: x - 20 - move, y },
+        { x: x + 20 + move, y },
+      ]),
+    )
     await expect.poll(async () => (await camera()).view).toBeLessThan(start.view * 0.8)
   })
 })

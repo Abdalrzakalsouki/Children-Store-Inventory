@@ -13,7 +13,14 @@ type ProductThumbnailProps = { product: Pick<Product, 'name' | 'category' | 'thu
 
 export function ProductThumbnail({ product, size = 'md' }: ProductThumbnailProps) {
   return (
-    <span aria-hidden="true" className={cx(styles.thumbnail, styles[size], product.thumbnailTone ? styles[product.thumbnailTone] : tones[product.category])}>
+    <span
+      aria-hidden="true"
+      className={cx(
+        styles.thumbnail,
+        styles[size],
+        product.thumbnailTone ? styles[product.thumbnailTone] : tones[product.category],
+      )}
+    >
       {product.name[0]}
     </span>
   )
